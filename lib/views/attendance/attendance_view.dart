@@ -56,18 +56,30 @@ class AttendanceView extends StatelessWidget {
                               ?.copyWith(fontWeight: FontWeight.w600),
                         ),
                       ),
+                      const SizedBox(width: 8),
                       FilledButton.icon(
-                        onPressed:
-                            controller.isSyncing ? null : controller.syncNow,
+                        style: FilledButton.styleFrom(
+                          minimumSize: const Size(0, 36),
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 12,
+                            vertical: 8,
+                          ),
+                          tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                          textStyle: Theme.of(context).textTheme.labelMedium
+                              ?.copyWith(fontWeight: FontWeight.w600),
+                        ),
+                        onPressed: controller.isSyncing
+                            ? null
+                            : controller.syncNow,
                         icon: controller.isSyncing
                             ? const SizedBox(
-                                width: 16,
-                                height: 16,
+                                width: 14,
+                                height: 14,
                                 child: CircularProgressIndicator(
                                   strokeWidth: 2,
                                 ),
                               )
-                            : const Icon(Icons.sync),
+                            : const Icon(Icons.sync, size: 16),
                         label: const Text('Sync Now'),
                       ),
                     ],
@@ -92,17 +104,15 @@ class AttendanceView extends StatelessWidget {
 
           Text(
             'Recorded Events Log (${events.length})',
-            style: Theme.of(context).textTheme.titleMedium?.copyWith(
-              fontWeight: FontWeight.w600,
-            ),
+            style: Theme.of(context).textTheme.titleMedium
+                ?.copyWith(fontWeight: FontWeight.w600),
           ),
           const SizedBox(height: 8),
           if (events.isEmpty)
             const EmptyStateCard(
               icon: Icons.queue_outlined,
               title: 'No local events queued',
-              message:
-                  'Check-in and check-out events captured on this device appear here with their sync status and idempotency key.',
+              message: 'Check-in and check-out events captured on this device appear here with their sync status and idempotency key.',
             )
           else
             ...events.map(
@@ -110,42 +120,71 @@ class AttendanceView extends StatelessWidget {
                 padding: const EdgeInsets.only(bottom: 10),
                 child: Card(
                   child: Padding(
-                    padding: const EdgeInsets.all(14),
+                    padding: const EdgeInsets.all(16),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
-                            Text(
-                              '${event.type.label} · ${event.dateKey}',
-                              style: Theme.of(context).textTheme.titleSmall
-                                  ?.copyWith(fontWeight: FontWeight.w600),
+                            Expanded(
+                              child: Text(
+                                '${event.type.label} · ${event.dateKey}',
+                                overflow: TextOverflow.ellipsis,
+                                style: Theme.of(context).textTheme.titleSmall
+                                    ?.copyWith(fontWeight: FontWeight.w600),
+                              ),
                             ),
+                            const SizedBox(width: 8),
                             StatusBadge.sync(event.syncStatus),
                           ],
                         ),
-                        const SizedBox(height: 6),
-                        Text(
-                          'Time: ${DateTimeUtils.formatTime(event.timestampUtc, offset)}  ·  '
-                          'GPS: ${event.latitude.toStringAsFixed(5)}, ${event.longitude.toStringAsFixed(5)}',
-                          style: Theme.of(context).textTheme.bodySmall,
+                        const Divider(height: 18),
+                        _EventDetailRow(
+                          label: 'Time',
+                          value: DateTimeUtils.formatTime(
+                            event.timestampUtc,
+                            offset,
+                          ),
                         ),
-                        const SizedBox(height: 4),
-                        Text(
-                          'Event ID: ${event.eventId.substring(0, 13)}…  ·  Retries: ${event.retryCount}',
-                          style: Theme.of(context).textTheme.bodySmall,
+                        const SizedBox(height: 6),
+                        _EventDetailRow(
+                          label: 'GPS',
+                          value:
+                              '${event.latitude.toStringAsFixed(5)}, ${event.longitude.toStringAsFixed(5)}',
+                        ),
+                        const SizedBox(height: 6),
+                        _EventDetailRow(
+                          label: 'Event ID',
+                          value: '${event.eventId.substring(0, 13)}…',
+                        ),
+                        const SizedBox(height: 6),
+                        _EventDetailRow(
+                          label: 'Retries',
+                          value: '${event.retryCount}',
                         ),
                         if (event.errorMessage != null &&
                             event.errorMessage!.isNotEmpty) ...[
-                          const SizedBox(height: 6),
-                          Text(
-                            event.errorMessage!,
-                            style: TextStyle(
-                              fontSize: 12,
+                          const SizedBox(height: 10),
+                          Container(
+                            width: double.infinity,
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 10,
+                              vertical: 8,
+                            ),
+                            decoration: BoxDecoration(
                               color: event.syncStatus == SyncStatus.rejected
-                                  ? Theme.of(context).colorScheme.error
-                                  : const Color(0xFF92400E),
+                                  ? const Color(0xFFFEF2F2)
+                                  : const Color(0xFFFFFBEB),
+                              borderRadius: BorderRadius.circular(8),
+                            ),
+                            child: Text(
+                              event.errorMessage!,
+                              style: TextStyle(
+                                fontSize: 12,
+                                color: event.syncStatus == SyncStatus.rejected
+                                    ? Theme.of(context).colorScheme.error
+                                    : const Color(0xFF92400E),
+                              ),
                             ),
                           ),
                         ],
@@ -159,9 +198,8 @@ class AttendanceView extends StatelessWidget {
           const SizedBox(height: 16),
           Text(
             'Attendance History (${records.length})',
-            style: Theme.of(context).textTheme.titleMedium?.copyWith(
-              fontWeight: FontWeight.w600,
-            ),
+            style: Theme.of(context).textTheme.titleMedium
+                ?.copyWith(fontWeight: FontWeight.w600),
           ),
           const SizedBox(height: 8),
           if (records.isEmpty)
@@ -188,6 +226,38 @@ class AttendanceView extends StatelessWidget {
             ),
         ],
       ),
+    );
+  }
+}
+
+class _EventDetailRow extends StatelessWidget {
+  const _EventDetailRow({required this.label, required this.value});
+
+  final String label;
+  final String value;
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        SizedBox(
+          width: 72,
+          child: Text(
+            label,
+            style: Theme.of(context).textTheme.bodySmall
+                ?.copyWith(color: scheme.onSurfaceVariant),
+          ),
+        ),
+        Expanded(
+          child: Text(
+            value,
+            style: Theme.of(context).textTheme.bodySmall
+                ?.copyWith(fontWeight: FontWeight.w500),
+          ),
+        ),
+      ],
     );
   }
 }

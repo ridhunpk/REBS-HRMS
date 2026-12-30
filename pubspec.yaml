@@ -39,6 +39,7 @@ dependencies:
   geolocator: ^14.0.1
   hive_flutter: ^1.1.0
   dio: ^5.12.0
+  google_fonts: ^9.0.0
 
 dev_dependencies:
   flutter_test:
@@ -50,6 +51,14 @@ dev_dependencies:
   # package. See that file for information about deactivating specific lint
   # rules and activating additional ones.
   flutter_lints: ^6.0.0
+  flutter_launcher_icons: ^0.14.4
+
+flutter_launcher_icons:
+  android: true
+  ios: false
+  image_path: "assets/images/rebs_logo.png"
+  adaptive_icon_background: "#FFFFFF"
+  adaptive_icon_foreground: "assets/images/rebs_logo.png"
 
 # For information on the generic Dart part of this file, see the
 # following page: https://dart.dev/tools/pub/pubspec
@@ -61,6 +70,8 @@ flutter:
   # included with your application, so that you can use the icons in
   # the material Icons class.
   uses-material-design: true
+  assets:
+    - assets/images/rebs_logo.png
 
   # To add assets to your application, add an assets section, like this:
   # assets:

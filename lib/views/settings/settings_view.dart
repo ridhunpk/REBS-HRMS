@@ -85,7 +85,10 @@ class _SettingsViewState extends State<SettingsView> {
                   ),
                 ),
                 const SizedBox(height: 10),
-                Row(
+                Wrap(
+                  spacing: 10,
+                  runSpacing: 8,
+                  crossAxisAlignment: WrapCrossAlignment.center,
                   children: [
                     FilledButton(
                       onPressed: () async {
@@ -98,7 +101,6 @@ class _SettingsViewState extends State<SettingsView> {
                       },
                       child: const Text('Save & Reload'),
                     ),
-                    const SizedBox(width: 10),
                     TextButton(
                       onPressed: () {
                         _urlController.text = 'http://10.0.2.2:8080';

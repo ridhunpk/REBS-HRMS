@@ -151,13 +151,16 @@ class DashboardView extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      Text(
-                        "Today's Attendance",
-                        style: Theme.of(context).textTheme.titleMedium
-                            ?.copyWith(fontWeight: FontWeight.w600),
+                      Expanded(
+                        child: Text(
+                          "Today's Attendance",
+                          overflow: TextOverflow.ellipsis,
+                          style: Theme.of(context).textTheme.titleMedium
+                              ?.copyWith(fontWeight: FontWeight.w600),
+                        ),
                       ),
+                      const SizedBox(width: 8),
                       StatusBadge.today(todayStatus),
                     ],
                   ),
@@ -314,19 +317,23 @@ class DashboardView extends StatelessWidget {
 
           // Latest five attendance records
           Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Text(
-                'Latest Attendance (Last 5)',
-                style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                  fontWeight: FontWeight.w600,
+              Expanded(
+                child: Text(
+                  'Latest Attendance (Last 5)',
+                  overflow: TextOverflow.ellipsis,
+                  style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                    fontWeight: FontWeight.w600,
+                  ),
                 ),
               ),
-              if (attendance.lastSyncedAtUtc != null)
+              if (attendance.lastSyncedAtUtc != null) ...[
+                const SizedBox(width: 8),
                 Text(
                   'Updated ${DateTimeUtils.formatTime(attendance.lastSyncedAtUtc, office.timezoneOffset)}',
                   style: Theme.of(context).textTheme.bodySmall,
                 ),
+              ],
             ],
           ),
           const SizedBox(height: 10),

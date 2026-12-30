@@ -5,7 +5,7 @@ import 'controllers/attendance_controller.dart';
 import 'controllers/leave_controller.dart';
 import 'controllers/settings_controller.dart';
 import 'core/theme/app_theme.dart';
-import 'views/home_shell.dart';
+import 'views/splash/splash_view.dart';
 
 class RebsHrmsApp extends StatelessWidget {
   const RebsHrmsApp({
@@ -31,7 +31,7 @@ class RebsHrmsApp extends StatelessWidget {
         title: 'REBS HRMS',
         debugShowCheckedModeBanner: false,
         theme: AppTheme.light(),
-        home: const HomeShell(),
+        home: const SplashView(),
       ),
     );
   }
