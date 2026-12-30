@@ -3,7 +3,7 @@
 Flutter employee workspace implementing **MVC architecture** with **Provider** state management, offline Hive persistence, ordered idempotent attendance sync, geofenced check-in/out, and leave management against a local mock HTTP API via Dio.
 
 ## Demo Video
-https://drive.google.com/file/d/1YIUYf7yGpNFgbDWEWTwrannZpxgoZ9zy/view?usp=sharing
+https://drive.google.com/file/d/11ya_aP-cInbOKn1iZczu0Cxyz4wY5vE0/view?usp=drivesdk
 
 ## Architecture (MVC + Provider)
 
