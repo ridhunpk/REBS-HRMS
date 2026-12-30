@@ -18,6 +18,72 @@ Flutter employee workspace implementing **MVC architecture** with **Provider** s
 ### Why Provider?
 Lightweight, idiomatic Flutter state management with minimal boilerplate, clear separation between `ChangeNotifier` controllers and views, and straightforward dependency injection in widget tests.
 
+### Project Folder Structure (MVC)
+```text
+rebs_hrms/
+├── lib/
+│   ├── main.dart                     # App entry point & Hive initialization
+│   ├── app.dart                      # Root MaterialApp & MultiProvider wiring
+│   ├── core/                         # Shared config, constants, errors, theme & utils
+│   │   ├── config/
+│   │   │   └── app_config.dart
+│   │   ├── constants/
+│   │   │   └── mock_scenarios.dart
+│   │   ├── errors/
+│   │   │   └── app_exception.dart
+│   │   ├── theme/
+│   │   │   └── app_theme.dart
+│   │   └── utils/
+│   │       └── date_time_utils.dart
+│   ├── models/                       # M — Immutable domain models
+│   │   ├── attendance_record.dart
+│   │   ├── employee.dart
+│   │   ├── leave_models.dart
+│   │   └── sync_result.dart
+│   ├── controllers/                  # C — ChangeNotifier state & orchestration
+│   │   ├── attendance_controller.dart
+│   │   ├── leave_controller.dart
+│   │   └── settings_controller.dart
+│   ├── views/                        # V — Screens, sheets & reusable UI widgets
+│   │   ├── home_shell.dart
+│   │   ├── splash/
+│   │   │   └── splash_view.dart
+│   │   ├── dashboard/
+│   │   │   └── dashboard_view.dart
+│   │   ├── attendance/
+│   │   │   └── attendance_view.dart
+│   │   ├── leave/
+│   │   │   ├── leave_view.dart
+│   │   │   └── leave_form_sheet.dart
+│   │   ├── settings/
+│   │   │   └── settings_view.dart
+│   │   └── widgets/
+│   │       ├── state_views.dart
+│   │       └── status_badge.dart
+│   └── services/                     # Data, storage, platform, sync & validation layers
+│       ├── api/
+│       │   ├── api_client.dart
+│       │   └── hrms_api_service.dart
+│       ├── connectivity/
+│       │   └── connectivity_service.dart
+│       ├── location/
+│       │   └── location_service.dart
+│       ├── storage/
+│       │   ├── hive_storage.dart
+│       │   └── local_storage.dart
+│       ├── sync/
+│       │   └── sync_engine.dart
+│       └── validation/
+│           ├── attendance_validator.dart
+│           └── leave_validator.dart
+├── mock_api/
+│   └── server.dart                   # Pure Dart local mock HTTP server
+└── test/                             # Unit & widget tests
+    ├── attendance_rules_test.dart
+    ├── dashboard_widget_test.dart
+    └── leave_validator_test.dart
+```
+
 ## Offline Sync, Event Identity & Idempotency
 
 - Each check-in/check-out generates an immutable **UUIDv4 `eventId`** stored as the unique key in Hive's `attendance_events` box alongside a persisted monotonic `seq` counter.
