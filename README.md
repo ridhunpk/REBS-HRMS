@@ -2,6 +2,9 @@
 
 Flutter employee workspace implementing **MVC architecture** with **Provider** state management, offline Hive persistence, ordered idempotent attendance sync, geofenced check-in/out, and leave management against a local mock HTTP API via Dio.
 
+## Demo Video
+https://github.com/ridhunpk/REBS-HRMS/releases/download/v1.0.0/IMG_6706.MOV
+
 ## Architecture (MVC + Provider)
 
 - **Models (`lib/models/`)**: Immutable domain entities (`Employee`, `OfficeConfig`, `AttendanceRecord`, `AttendanceEvent`, `LeaveBalance`, `LeaveRequest`, `SyncResult`).
